@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier de Trazos</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'core/img/favicon.png' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#galeria">Galería</a>
+            <a href="/productos/">Productos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h1>Atelier de Trazos 🎨</h1>
+            <p>En Atelier de Trazos convertimos tus ideas y recuerdos en ilustraciones únicas. <br>Creamos dibujos personalizados, retratos y piezas de arte con atención a cada <br>detalle, ideales para regalar o decorar tu espacio.</p>
+        </section>
+
+        <section id="servicios">
+            <h2>¿Qué creamos?</h2>
+            <article>
+                <img src="{% static 'core/img/Retratos.jpg' %}" alt="Retrato personalizado">
+                <h3>Retratos personalizados</h3>
+                <p>De ti, tu familia o tu mascota.</p>
+            </article>
+            <article>
+                <img src="{% static 'core/img/digital.jpg' %}" alt="Retrato personalizado">
+                <h3>Ilustración digital</h3>
+                <p>Archivo listo para imprimir.</p>
+            </article>
+            <article>
+                <img src="{% static 'core/img/fisica.jpg' %}" alt="Retrato personalizado">
+                <h3>Pieza física</h3>
+                <p>Una obra especial para regalar o decorar.</p>
+            </article>
+        </section>
+
+        <section id="galeria">
+            <h2>Galería</h2>
+            
+        </section>
+
+        <section id="proceso">
+            <div>
+                <h2>¿Cómo funciona?</h2>
+                <ol>
+                    <li>Nos cuentas tu idea y envías fotos de referencia.</li>
+                    <li>Preparamos un boceto para que lo revises.</li>
+                    <li>Terminamos la obra y te la entregamos.</li>
+                </ol>
+                <img src="{% static 'core/img/funcion.jpg' %}" alt="Retrato personalizado">
+            </div>
+            <div>
+                <video autoplay muted loop controls playsinline preload="metadata">
+                    <source src="{% static 'core/video/video.mp4' %}" type="video/mp4">
+                    Tu navegador no puede reproducir este video.
+                </video>
+            </div>
+            
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="footer-columnas">
+            <div>
+                <h3>Atelier de Trazos 🎨</h3>
+                <p>Ilustraciones hechas a mano que cuentan tu historia.</p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="/productos/">Productos</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Contáctanos</h3>
+                <ul>
+                    <li><a href="mailto:rusbelt000@gmail.com">Rusbelt000@gmail.com</a></li>
+                    <li><a href="https://wa.me/573214963382">WhatsApp</a></li>
+                    <li><a href="https://instagram.com/rusbel_djh">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

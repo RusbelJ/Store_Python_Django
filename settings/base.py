@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'productos.apps.ProductosConfig',
+    'core.apps.CoreConfig'
 ]
 
 MIDDLEWARE = [
