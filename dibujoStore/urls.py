@@ -21,6 +21,8 @@ from django.conf.urls.static import static
 import debug_toolbar
 
 urlpatterns = [
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('usuarios.urls')),
     path('', include('core.urls')),
     path('productos/', include('productos.urls')),
     path('admin/', admin.site.urls),

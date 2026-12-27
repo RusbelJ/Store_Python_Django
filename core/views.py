@@ -1,7 +1,7 @@
 from django.shortcuts import render
-
-# Create your views here.
-from django.shortcuts import render
+from productos.models import Product
 
 def inicio(request):
-    return render(request, 'core/inicio.html')
+    destacados = Product.objects.order_by('-calificacion')[:5]
+    print(destacados)
+    return render(request, 'core/inicio.html', {'destacados': destacados})

@@ -13,8 +13,8 @@
         <nav>
             <a href="#inicio">Inicio</a>
             <a href="#servicios">Servicios</a>
-            <a href="#galeria">Galería</a>
-            <a href="/productos/">Productos</a>
+            <a href="#galeria">Mejores Productos</a>
+            <a href="#proceso">¿Como funcinamos?</a>
             <a href="#contacto">Contacto</a>
         </nav>
     </header>
@@ -45,8 +45,20 @@
         </section>
 
         <section id="galeria">
-            <h2>Galería</h2>
-            
+
+            <h2>Mejores productos de nustra galeria</h2>
+            {% for producto in destacados %}
+                <article>
+                    <img src="{{ producto.imagen.url }}" alt="Producto 1">
+                    <h3>{{ producto.name }}</h3>
+                    <p>⭐ {{ producto.calificacion }} / 5</p>
+                </article>
+            {% empty %}
+                <p>Aún no hay productos.</p>
+            {% endfor %}
+            <div class="contenedor-boton">
+                <a class="boton" href="/productos/">Ver más productos</a>
+            </div>
         </section>
 
         <section id="proceso">

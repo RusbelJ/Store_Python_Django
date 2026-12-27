@@ -130,6 +130,7 @@
         <p>{{ product.descripcion }}</p>
         <p class="price">{{ product.precio }}</p>
         <p><strong>SKU:</strong> {{ product.sku }}</p>
+        <p><strong>Calificacion:</strong>{{ product.calificacion }}</p>
         <a href="{% url 'detail' product_id=product.id %}" class="details-button">Ver Detalle</a>
       </div>
     </div>

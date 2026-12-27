@@ -36,8 +36,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'productos.apps.ProductosConfig',
-    'core.apps.CoreConfig'
+    'core.apps.CoreConfig',
+    'usuarios.apps.UsuariosConfig',
 ]
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
