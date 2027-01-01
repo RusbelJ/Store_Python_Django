@@ -15,11 +15,14 @@ class RegistroForm(UserCreationForm):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        self.fields['username'].label = 'Nombre de usuario'
-        self.fields['password1'].label = 'Contraseña'
-        self.fields['password2'].label = 'Confirmar contraseña'
-
-        self.fields['username'].help_text = 'Letras, números y @ . + - _'
-        self.fields['password1'].help_text = 'Mínimo 8 caracteres, no solo números.'
-        self.fields['password2'].help_text = ''
+        datos = {
+            'username':  ('Nombre de usuario', 'Ej. art_creativo', 'Letras, números y @ . + - _'),
+            'email':     ('Correo electrónico', 'tu@correo.com', ''),
+            'password1': ('Contraseña', 'Crea una contraseña segura', 'Mínimo 8 caracteres, no solo números'),
+            'password2': ('Confirmar contraseña', 'Repite tu contraseña', ''),
+            }
+        for nombre, (etiqueta, ejemplo, ayuda) in datos.items():
+            campo = self.fields[nombre]
+            campo.label = etiqueta
+            campo.help_text = ayuda
+            campo.widget.attrs['placeholder'] = ejemplo

@@ -10,3 +10,4 @@ def registro(request):
         login(request, usuario)
         return redirect('inicio')
     return render(request, 'registration/registro.html', {'form': form})
+

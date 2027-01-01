@@ -1,42 +1,71 @@
-.tarjeta-form {
-    max-width: 400px;
-    margin: 3rem auto;
-    padding: 2rem;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    text-align: center;
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    color: #2b2220;
+    background: #f7e6da url("../img/fondo.jpeg") center / cover fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.tarjeta-form form {
-    text-align: left;
-}
-
-.tarjeta-form p {
-    margin-bottom: 1rem;
-}
-
-.tarjeta-form input {
-    display: block;
+.tarjeta {
     width: 100%;
-    box-sizing: border-box;
-    padding: 0.6rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    max-width: 420px;
+    background: #fffaf7;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
 }
 
-.tarjeta-form .helptext {
-    font-size: 0.8rem;
-    color: #777;
+.logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain; 
 }
+header, .login { text-align: center; }
+h1 { margin: 16px 0 6px; }
+header p { margin: 0 0 20px; font-size: .9rem; }
+.marca { display: flex; justify-content: center; align-items: center; gap: 10px; text-align: left; }
+.marca strong { display: block; font-size: 1.3rem; }
+.logo { font-size: 2.4rem; }
 
-.tarjeta-form button {
+.campo { margin-bottom: 14px; }
+.campo label { display: block; font-weight: bold; font-size: .85rem; margin-bottom: 5px; }
+
+.entrada {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid #d8ccc5;
+    border-radius: 9px;
+}
+.entrada:focus-within { border-color: #b5522b; }
+.entrada input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 11px 0; background: transparent; }
+.ver { border: 0; background: none; cursor: pointer; }
+
+.ayuda { display: block; margin-top: 4px; color: #7a6c66; font-size: .75rem; }
+.errorlist { list-style: none; margin: 4px 0 0; padding: 0; color: #c0392b; font-size: .8rem; }
+
+.principal {
     width: 100%;
-    margin-bottom: 1rem;
-    padding: 0.8rem;
-    border: none;
-    border-radius: 30px;
+    padding: 13px;
+    border: 0;
+    border-radius: 25px;
     background: #b5522b;
-    color: white;
+    color: #fff;
+    font-weight: bold;
     cursor: pointer;
 }
+.principal:hover { background: #963f1f; }
+.login a { color: #b5522b; font-weight: bold; text-decoration: none; }
+
+.separador { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: #7a6c66; }
+.separador::before, .separador::after { content: ""; flex: 1; border-top: 1px solid #ddd0c8; }
+.redes { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.redes button { padding: 9px 18px; border: 1px solid #ddd0c8; border-radius: 20px; background: #fff; cursor: pointer; }

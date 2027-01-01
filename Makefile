@@ -1,6 +1,9 @@
 runserver:
 	python manage.py runserver --settings=settings.local
 
+runserverproduccion:
+	python manage.py runserver --settings=settings.prod
+
 migrate:
 	python manage.py migrate --settings=settings.local
 

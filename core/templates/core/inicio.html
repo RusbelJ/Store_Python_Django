@@ -14,8 +14,20 @@
             <a href="#inicio">Inicio</a>
             <a href="#servicios">Servicios</a>
             <a href="#galeria">Mejores Productos</a>
-            <a href="#proceso">¿Como funcinamos?</a>
+            <a href="#proceso">¿Cómo funcionamos?</a>
             <a href="#contacto">Contacto</a>
+
+            <div class="usuario">
+                {% if user.is_authenticated %}
+                    <span>Hola, {{ user.username }}</span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="boton">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a class="boton" href="{% url 'login' %}">Iniciar sesión</a>
+                {% endif %}
+            </div>
         </nav>
     </header>
 

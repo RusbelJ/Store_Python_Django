@@ -1,21 +1,39 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crear cuenta</title>
-    <link rel="stylesheet" href="{% static 'registro/css/style.css' %}">
-</head>
-<body>
-    <main class="tarjeta-form">
-        <h1>Crear cuenta</h1>
-        <form method="post">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Registrarme</button>
-        </form>
-        <a href="{% url 'login' %}">Ya tengo cuenta</a>
-    </main>
-</body>
-</html>
+{% extends 'registration/base_auth.html' %}
+
+{% block titulo %}Crear cuenta{% endblock %}
+
+{% block contenido %}
+  <h1>Crear cuenta</h1>
+  <p>Únete a nuestra comunidad de arte y empieza a explorar dibujos únicos</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+      <div class="campo">
+        {{ field.label_tag }}
+        <div class="entrada">
+          <span>{% if field.name == 'username' %}✏️{% elif field.name == 'email' %}✉️{% else %}🔒{% endif %}</span>
+          {{ field }}
+          {% if field.field.widget.input_type == 'password' %}
+            <button type="button" class="ver" aria-label="Mostrar contraseña">👁</button>
+          {% endif %}
+        </div>
+        {% if field.help_text %}<small class="ayuda">{{ field.help_text }}</small>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="principal">Registrarme y empezar a explorar 🖌️</button>
+  </form>
+{% endblock %}
+
+{% block pie %}
+  <p class="login">Ya tengo cuenta • <a href="{% url 'login' %}">Iniciar sesión</a></p>
+  <div class="separador">O regístrate con</div>
+  <div class="redes">
+    <button type="button">Google</button>
+    <button type="button">Apple</button>
+  </div>
+{% endblock %}

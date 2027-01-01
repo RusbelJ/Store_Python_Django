@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}{% endblock %} | Trazos &amp; Arte</title>
+  <link rel="stylesheet" href="{% static 'registro/css/style.css' %}">
+</head>
+<body>
+  <main class="tarjeta">
+    <header>
+      <div class="marca">
+        <img class="logo" src="{% static 'registro/img/logo.png' %}" alt="Logo de Trazos &amp; Arte">
+        <div><strong>Trazos &amp; Arte</strong><small>Tienda de Dibujos</small></div>
+      </div>
+    </header>
+    {% block contenido %}{% endblock %}
+    {% block pie %}
+      <p class="login"><a href="{% url 'login' %}">Volver a iniciar sesión</a></p>
+    {% endblock %}
+  </main>
+  <script src="{% static 'registro/js/script.js' %}"></script>
+</body>
+</html>

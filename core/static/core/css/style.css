@@ -28,11 +28,49 @@ header {
 }
 
 nav a {
+    display: inline-block;
     color: #faf6f0;
     text-decoration: none;
+    margin: 0 1rem;
 }
 
 nav a:hover {
+    color: #f2a679;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+nav .usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;   /* esto lo manda a la derecha */
+    color: white;
+}
+
+nav .boton {
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 50px;
+    background-color: #b5522b;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav .boton:hover {
     color: #f2a679;
 }
 

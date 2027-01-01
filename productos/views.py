@@ -1,5 +1,6 @@
+import unicodedata
+from difflib import SequenceMatcher
 from django.shortcuts import render
-from django.http import HttpResponse
 
 from .models import Product, Category
 
@@ -7,13 +8,16 @@ from .models import Product, Category
 
 
 def index(request):
-
+    busqueda = request.GET.get('q', '').strip()                  
     productos = Product.objects.select_related("category").all()
 
-    contexto = {
-        'products' : productos
-    }
+    if busqueda:                                                 
+        productos = [p for p in productos if se_parece(busqueda, p.name)]
 
+    contexto = {
+        'products': productos,
+        'busqueda': busqueda,                                    
+    }
 
     return render(request, 'productos/index.html', contexto)
 
@@ -37,3 +41,15 @@ def get_products_by_category(request, category_id):
     }
 
     return render(request, 'productos/category.html', contexto)
+
+def normalizar(texto):
+    texto = unicodedata.normalize('NFKD', texto.lower())
+    return ''.join(c for c in texto if not unicodedata.combining(c))
+
+def se_parece(busqueda, nombre):
+    palabras = normalizar(nombre).split()
+    
+    return all(
+        any(b in p or SequenceMatcher(None, b, p).ratio() >= 0.75 for p in palabras)
+        for b in normalizar(busqueda).split()
+        )
